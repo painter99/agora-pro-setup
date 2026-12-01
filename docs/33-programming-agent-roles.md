@@ -101,7 +101,9 @@ A merge to a protected branch requires, where delegation exists:
 Branch deletion follows the branch-deletion gate in `AGENTS.md`: the default
 is RETAIN, and deletion requires an explicit operator GO or an
 operator-delegated gate PASS. History rewrite and publication remain separate
-approvals.
+approvals. The lease on the expected SHA is the fresh ls-remote check
+immediately before deletion plus post-deletion verification;
+--force-with-lease does not protect deletions.
 
 ## Conflicts and unavailable routes
 
