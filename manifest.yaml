@@ -39,15 +39,15 @@ components:
     target: "Agora > System Prompts > Compact"
   - name: skill-set
     kind: skill-set
-    # 36 skills; one directory per Skill, Agent Skills layout
+    # 37 skills; one directory per Skill, Agent Skills layout
     source: "skills/**/SKILL.md"
-    files: 36
+    files: 37
     target: "Agora > Saved Skills (flat namespace)"
   - name: agent-skill-set
     kind: skill-set
     # Same Agent Skills layout, deployed to the coding agent
     source: "skills/**/SKILL.md"
-    files: 36
+    files: 37
     target: "Goose > ~/.agents/skills (project copies in .agents/skills)"
   - name: task-cards
     kind: task-card-set

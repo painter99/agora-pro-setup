@@ -152,8 +152,11 @@ approved. Delete a branch only when all checks pass:
   is proven with separately approved equivalence evidence;
 - the paginated open-PR list shows no pull request with this branch as head or
   base (fork pull requests included);
-- the remote deletion is conditional on the expected SHA, and the local tip is
-  re-checked immediately before deletion;
+- the lease on the expected SHA is implemented as: a fresh `git ls-remote`
+  check of the remote tip immediately before the delete (the SHA must equal
+  the expected value), followed by post-deletion verification that the ref is
+  gone; `--force-with-lease` does not protect deletions (verified on git
+  2.47.3) and must not be relied on for deletion;
 - deletion is covered by an explicit operator GO, or by a delegated gate
   verdict (PASS) whose scope the operator approved — a PASS never deletes by
   itself and never replaces operator approval.
