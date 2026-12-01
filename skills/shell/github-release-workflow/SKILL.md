@@ -78,7 +78,7 @@ git push origin main
 1. **Always show diff stat before committing** — never push blind.
 2. **GO from the user before pushing** — exception: explicit "send it" / "do the merge".
 3. **`--no-ff` merges** — keep the branch visible in history.
-4. **Cleanup after merge** — default RETAIN; delete only via the branch-deletion gate (exact ref identity, fresh tips, ancestry or approved squash/rebase evidence, paginated open-PR check, expected-SHA conditional remote delete, operator GO or delegated PASS).
+4. **Cleanup after merge** — default RETAIN; delete only via the branch-deletion gate (exact ref identity, fresh tips, ancestry or approved squash/rebase evidence, paginated open-PR check, lease = fresh `ls-remote` check of the remote tip immediately before the delete plus post-deletion verification — `--force-with-lease` does not protect deletions, operator GO or delegated PASS).
 5. **Read repository state from the repository, not from memory** — a note saying "waiting for merge GO" is a hypothesis; `git log main` and `ls-remote` are evidence. Precedent: a merge that had already landed three hours earlier kept being reported as pending.
 6. **CI verification before merge** — an API conclusion of "success" is NOT sufficient; required depth is defined in "CI verification before merge" below. Precedent: a real incident where `tee` without `pipefail` masked an assembleDebug failure, producing a falsely green run with an empty APK artifact.
 
