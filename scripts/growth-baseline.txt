@@ -1,5 +1,6 @@
 # Growth baseline for scripts/check_growth.py (STACK-UNIFY phase 2).
-# Every current skill directory name and every current docs number, one per line.
+# Every current skill directory name and every current docs number, one per line,
+# plus retired entries kept for the add-only invariant.
 # Entries here are exempt from justification requirements, never from the 500-line rule.
 skill:android-code-review
 skill:android-dev-tdd
