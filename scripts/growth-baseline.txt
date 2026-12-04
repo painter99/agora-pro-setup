@@ -11,6 +11,7 @@ skill:python-tdd
 skill:spec-first
 skill:language-fidelity
 skill:agora-coordinator
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 skill:agora-goose-bridge
 skill:aps-upgrade
 skill:context-management
@@ -33,6 +34,7 @@ skill:sequential-thinking-workflow
 skill:multi-source-research
 skill:self-improvement-loop
 skill:github-release-workflow
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 skill:goose-git-ops
 skill:secret-and-key-handling
 skill:shell-and-device-operations
@@ -70,9 +72,13 @@ doc:30
 doc:31
 doc:32
 doc:33
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:34
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:35
 doc:36
 doc:37
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:38
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:39
