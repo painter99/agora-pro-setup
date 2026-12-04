@@ -1,5 +1,5 @@
 # ADR-0022: Controlled Git operations adopted as the goose-git-ops Skill
-- Status: accepted 2026-11-21 (operator decision)
+- Status: superseded 2026-12-04 (operator GO 2026-12-04, GOOSE-CLEANUP) — no successor ADR: the decision was withdrawn when the adopted Skill was removed together with its design reference `docs/38` and draft of record `docs/39`. The applicable Git-operations rules remain in `docs/33` and `AGENTS.md`; no broker implementation is recorded in this repository. Originally accepted 2026-11-21 by operator decision.
 - Supersedes: none
 ## Context
 `docs/38` proposed controlled Git operations for coding agents (controller,

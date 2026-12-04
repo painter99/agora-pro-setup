@@ -1,5 +1,6 @@
 # Growth baseline for scripts/check_growth.py (STACK-UNIFY phase 2).
-# Every current skill directory name and every current docs number, one per line.
+# Every current skill directory name and every current docs number, one per line,
+# plus retired entries kept for the add-only invariant.
 # Entries here are exempt from justification requirements, never from the 500-line rule.
 skill:android-code-review
 skill:android-dev-tdd
@@ -11,6 +12,7 @@ skill:python-tdd
 skill:spec-first
 skill:language-fidelity
 skill:agora-coordinator
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 skill:agora-goose-bridge
 skill:aps-upgrade
 skill:context-management
@@ -33,6 +35,7 @@ skill:sequential-thinking-workflow
 skill:multi-source-research
 skill:self-improvement-loop
 skill:github-release-workflow
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 skill:goose-git-ops
 skill:secret-and-key-handling
 skill:shell-and-device-operations
@@ -70,9 +73,13 @@ doc:30
 doc:31
 doc:32
 doc:33
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:34
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:35
 doc:36
 doc:37
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:38
+# retired 2026-12-04 (GOOSE-CLEANUP), retained for the add-only invariant
 doc:39
