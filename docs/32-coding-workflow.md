@@ -25,7 +25,7 @@ auto-merge — every layer here is human-gated (ADR-0016).
    are never weakened to force a pass; test-suite or CI edits require
    justification and approval.
 4. **Second-agent review.** Non-trivial diffs are reviewed by a separate,
-   qualified fresh-context Goose shell dispatch that reads the final contents
+   qualified fresh-context worker dispatch that reads the final contents
    of touched files, the spec and the diff, not the implementation reasoning.
    No task agent or self-review substitutes; if unavailable or the review
    budget is exhausted, report UNREVIEWED, never done.

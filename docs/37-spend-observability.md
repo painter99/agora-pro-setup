@@ -4,7 +4,7 @@ Status: operating policy adopted 2026-11-20 after a real near-miss; generic
 record, no instance identifiers. This document describes what happened, the
 policy that now governs paid dispatches, and the observability loop that keeps
 the policy honest. It complements the dispatch contract in
-[`docs/34-agora-goose-bridge.md`](34-agora-goose-bridge.md) and the tool-call
+[`docs/33-programming-agent-roles.md`](33-programming-agent-roles.md) and the tool-call
 budget in [`docs/21-tool-call-budget.md`](21-tool-call-budget.md): doc 21 bounds
 *attempts*; this document bounds *money*.
 
@@ -39,7 +39,7 @@ retrospect:
 - **Cheapest sufficient route.** The specialist route is reserved for
   qualified fresh-context review and genuinely complex implementation.
   Mechanical execution, record shaping, bulk edits and short summaries go to
-  an approved sufficient Goose light route, not routinely coordinator-side.
+  an approved sufficient light-worker route, not routinely coordinator-side.
   Conversation and bounded coordinator preflight and verification stay direct.
   Unknown route, applicable allowance or permissions means stop affected work
   and report; never silently implement it in Agora.
@@ -59,7 +59,7 @@ retrospect:
 - **Dispatch sizing.** A dispatch is sized so that its time bound does not
   kill it mid-run; a killed dispatch is paid waste. Long work is split into
   commits-sized dispatches instead of one long run.
-- **Bounded free research.** Manus is optional and free-tier-only for explicitly authorized public-data research. Record each new use class before first use; verify applicable account and request restrictions, actual access, connectors, retention and remaining credits before each dispatch, then check per-task consumption and report surprises. Never send credentials or private data, authorize paid use, or assume a prompt enforces restrictions. If gates fail or are unknown stop that route and report; use Goose only when independently authorized (see [`docs/34`](34-agora-goose-bridge.md) Part 2).
+- **Bounded free research.** Manus is optional and free-tier-only for explicitly authorized public-data research. Record each new use class before first use; verify applicable account and request restrictions, actual access, connectors, retention and remaining credits before each dispatch, then check per-task consumption and report surprises. Never send credentials or private data, authorize paid use, or assume a prompt enforces restrictions. If gates fail or are unknown stop that route and report; use the worker agent only when independently authorized (see [`docs/33`](33-programming-agent-roles.md)).
 
 ## 3. The observability loop
 

@@ -1,14 +1,14 @@
 # ST-Enforcement Process Card
 
 Process card for the deterministic sequential-thinking (ST) enforcement gate on
-dispatched Goose runs. It documents what the gate enforces, what it cannot do,
+dispatched worker runs. It documents what the gate enforces, what it cannot do,
 the wrapper interface, the audit rules, and the failure and rollback model.
 This card is generic and public; the instance wrapper path, endpoint and
 schedule live in the private instance overlay (see `docs/30`).
 
 ## What the gate enforces
 
-Every dispatched Goose shell run (including scheduled and review dispatches)
+Every dispatched worker shell run (including scheduled and review dispatches)
 must execute through the approved ST-enforcement wrapper. The wrapper:
 
 1. injects the sequential-thinking extension flag and the worker system
@@ -30,7 +30,7 @@ The audited invariants are:
 
 ## What the gate cannot do
 
-- It does not block actions in Agora chat: the gate covers Goose shell
+- It does not block actions in Agora chat: the gate covers worker shell
   dispatches only, and pre-action blocking applies at the wrapper boundary.
 - It does not guarantee reasoning quality. It verifies process evidence
   (calls, ordering, canary, minimum length), not that the reasoning is sound.
@@ -64,8 +64,9 @@ the affected work stops; it is never retried through the direct route.
 
 ## Run supervision architecture (final, fix10–14)
 
-The deployed wrapper (`scripts/st-enforce/` in this repository, deployed copy
-reviewed and smoke-tested) supervises the run as follows:
+The deployed wrapper (deployed copy reviewed and smoke-tested; the instance
+wrapper path lives in the private instance overlay, see `docs/30`) supervises
+the run as follows:
 
 - **Watchdog**: a watchdog thread is armed first, at wrapper start, with an
   absolute deadline of `timeout-sec + 30` seconds (an absolute deadline armed
@@ -114,9 +115,8 @@ supervision or operator awareness:
 - Status: **deployed on the instance (2026-11-26)** after a fix10–14
   architecture simplification, with the test suite green (186 tests) and an
   independent review chain R11–R15 with the final verdict PASS-with-notes
-  (LOW findings applied). The audited, reviewed implementation is mirrored
-  byte-identical in `scripts/st-enforce/` in this repository; its fixtures are
-  marked UNVERIFIED there.
+  (LOW findings applied). The audited, reviewed implementation is not
+  mirrored in this repository.
 - Rollout of any future configuration change of the instance dispatch path is
   a configuration change, not a repository change.
 
@@ -129,7 +129,7 @@ only through an authorized, functioning enforcement gate.
 
 ## References
 
-- Two-agent bridge contract: `docs/34-agora-goose-bridge.md` and the
-  `agora-goose-bridge` Skill (`skills/coordination/agora-goose-bridge/`).
+- Role and delegation contract: `docs/33-programming-agent-roles.md` and the
+  system template (`system-prompt/1-system-template.md`).
 - Workflow procedure: the `sequential-thinking-workflow` Skill and
   `docs/14-sequential-thinking-workflow.md`.

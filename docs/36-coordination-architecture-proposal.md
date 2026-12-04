@@ -9,9 +9,9 @@
 
 ## Purpose and relationship to existing records
 
-This proposal extends the working-environment case study and shared bridge in
-[doc 34](34-agora-goose-bridge.md) and the project-adaptation guide in
-[doc 35](35-two-agent-operating-procedure.md). It explores a lightweight
+This proposal extends the role and delegation contract in
+[doc 33](33-programming-agent-roles.md) and the dispatch rules in the system
+template (`system-prompt/1-system-template.md`). It explores a lightweight
 coordinator, a coding agent, and an optional external research agent; it does
 not replace either document's currently applicable contract. If an existing
 contract conflicts with a proposed change here, do not silently choose one:
@@ -113,7 +113,7 @@ project only after the applicable shared contracts are reconciled.
 
 ## Proposed adoption and recovery
 
-1. Reconcile role policy, bridge, project adapters, model records and scheduled
+1. Reconcile role and delegation records, project adapters, model records and scheduled
    settings; identify remaining conflicting instructions and ownership.
 2. Preserve and compare original state evidence before correcting migrated
    records; do not erase source backups to simplify the account.
