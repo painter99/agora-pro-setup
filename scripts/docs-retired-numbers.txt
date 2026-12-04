@@ -1,2 +1,6 @@
 # Retired docs numbers are never reused; a retired number keeps its number unused.
 19
+34
+35
+38
+39

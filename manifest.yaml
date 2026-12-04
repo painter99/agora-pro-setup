@@ -16,8 +16,8 @@
 #   skills/, the name equals the directory name (docs/2-installation.md).
 
 meta:
-  inventory_version: 8
-  last_verified: "2026-11-26"
+  inventory_version: 9
+  last_verified: "2026-12-04"
 
 components:
   # --- deployed into the Agora app ---
@@ -39,16 +39,16 @@ components:
     target: "Agora > System Prompts > Compact"
   - name: skill-set
     kind: skill-set
-    # 37 skills; one directory per Skill, Agent Skills layout
+    # 35 skills; one directory per Skill, Agent Skills layout
     source: "skills/**/SKILL.md"
-    files: 37
+    files: 35
     target: "Agora > Saved Skills (flat namespace)"
   - name: agent-skill-set
     kind: skill-set
     # Same Agent Skills layout, deployed to the coding agent
     source: "skills/**/SKILL.md"
-    files: 37
-    target: "Goose > ~/.agents/skills (project copies in .agents/skills)"
+    files: 35
+    target: "worker route > ~/.agents/skills (project copies in .agents/skills)"
   - name: task-cards
     kind: task-card-set
     # 10 cards + README index; cards, not verbatim prompts
@@ -77,12 +77,6 @@ components:
     kind: tooling
     source: skills/research/multi-source-research/scripts/evidence_check.py
     target: /home/agora/tools/evidence_check.py
-  - name: st-enforce-wrapper
-    kind: tooling
-    # wrapper + MCP shim + audit + ledger + test suite + fixtures (byte-identical mirror of the reviewed deployed copy)
-    source: "scripts/st-enforce/**"
-    files: 10
-    target: "/home/agora/scripts/ + test workspace"
 
   # --- reference only ---
   - name: decision-records
@@ -93,9 +87,9 @@ components:
     target: none
   - name: architecture-docs
     kind: reference
-    # number 19 is retired; 38+39 are proposal drafts (2026-11-20); 40 is the ST-enforcement process card (2026-11-25)
+    # numbers 19, 34, 35, 38 and 39 are retired; 40 is the ST-enforcement process card (2026-11-25)
     source: "docs/*.md"
-    files: 40
+    files: 36
     target: none
   - name: author-docs
     kind: reference

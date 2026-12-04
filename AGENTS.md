@@ -68,7 +68,7 @@ Start reading at `docs/0-overview.md` (architecture map) and `README.md`
    Author docs (`README.md`, `skill-format.md`, `skill-catalog.md`) are not
    Skills.
 4. **Docs numbering.** Never renumber existing documents. A retired document
-   keeps its number unused (19 is retired); new documents take the next free
+   keeps its number unused (see `scripts/docs-retired-numbers.txt`); new documents take the next free
    number. Update cross-references when moving or retiring content.
 5. **No upstream duplication.** Do not copy content that exists in the
    official Agora repository or user manual; link to it instead. This
@@ -89,7 +89,7 @@ Start reading at `docs/0-overview.md` (architecture map) and `README.md`
 
 Do not modify — each with its reason and what to do instead:
 
-- `docs/` numbering — numbers are immutable; a retired number (19) stays retired. Add new documents under the next free number and update cross-references.
+- `docs/` numbering — numbers are immutable; a retired number (see `scripts/docs-retired-numbers.txt`) stays retired. Add new documents under the next free number and update cross-references.
 - `decisions/` — ADRs are recorded by the operator through the interactive agent; an autonomous task or unrequested run proposes changes in its report instead of committing them.
 - `LICENSE` — the copyright line is the sole sanctioned location for the owner's real name (ADR-0014); never "correct" it to an anonymized value.
 - `platform/` — templates carry placeholders only; real host values live in the instance overlay, never here.
@@ -174,7 +174,7 @@ A change in this repository is done when:
 - affected cross-references, routing rows, and the component inventory (`manifest.yaml`) are updated in the same change;
 - `CHANGELOG.md` carries an entry for user-visible changes;
 - the branch is merged `--no-ff`, the run on `main` is verified `success`, and branch cleanup follows the branch-deletion gate;
-- a non-trivial change received a separate, qualified fresh-context Goose shell-dispatch review (no Agora subagents or Goose child agents; scheduled Tasks and Loops are not review fallbacks) whose verdict is recorded before any done claim — if no qualified reviewer is available or the delegation budget is exhausted, the change is reported as unreviewed, not done; reviewer qualification and independence follow [docs/33](docs/33-programming-agent-roles.md) and the [coding-loop](skills/coding/coding-loop/SKILL.md) and [code-review](skills/coding/code-review/SKILL.md) Skills; for the two-agent bridge, the reviewer is independently dispatched, never nested inside the coding agent ([docs/34 Part 2](docs/34-agora-goose-bridge.md#model-routing-and-delegated-subagents));
+- a non-trivial change received a separate, qualified fresh-context worker-dispatch review (no Agora subagents or worker child agents; scheduled Tasks and Loops are not review fallbacks) whose verdict is recorded before any done claim — if no qualified reviewer is available or the delegation budget is exhausted, the change is reported as unreviewed, not done; reviewer qualification and independence follow [docs/33](docs/33-programming-agent-roles.md) and the [coding-loop](skills/coding/coding-loop/SKILL.md) and [code-review](skills/coding/code-review/SKILL.md) Skills; the reviewer is independently dispatched, never nested inside the coding agent (author–reviewer separation, docs/33);
 - findings outside the task scope are reported — not silently fixed, not silently dropped.
 
 ## Last verified

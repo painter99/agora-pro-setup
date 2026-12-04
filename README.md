@@ -221,8 +221,6 @@ Do not install workflow instructions as Saved Memories merely because both are M
 - [`docs/31-platform-layer.md`](docs/31-platform-layer.md) — platform layer: parameterized host systemd units (MCP server, sequential-thinking bridge, exchange watcher) with an install manifest; placeholders resolved from the instance overlay
 - [`docs/32-coding-workflow.md`](docs/32-coding-workflow.md) — coding workflow: the human-gated coding loop (spec → increments → tests → review → bounded fixes → acceptance), scripts-repository versioning pattern, per-effect-class testing policy
 - [`docs/33-programming-agent-roles.md`](docs/33-programming-agent-roles.md) — programming agent roles and delegation: role/decision-rights matrix (coordinator+junior, code reviewer, specialist), author–reviewer separation, exact-route resolution, permissions and budgets, merge evidence, project-overlay template
-- [`docs/34-agora-goose-bridge.md`](docs/34-agora-goose-bridge.md) — two-agent bridge case study and shared operating contract
-- [`docs/35-two-agent-operating-procedure.md`](docs/35-two-agent-operating-procedure.md) — generic two-agent operating-procedure adaptation guide
 - [`docs/36-coordination-architecture-proposal.md`](docs/36-coordination-architecture-proposal.md) — preserved coordination architecture proposal, not deployed operating rules
 - [`tasks/`](tasks/README.md) — index of genericized task cards, not verbatim prompts or a complete live inventory
 

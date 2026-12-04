@@ -48,7 +48,7 @@ higher tiers only when the task requires them. Fan-out to multiple light
 workers draws from the same shared task budget, and every light-worker
 result is verified by the orchestrator before it is used.
 
-The default division of labor routes executable work that can be performed outside Agora, including repository, project, setup and system work, to Goose, on the cheapest qualified approved route; a separate qualified fresh Goose dispatch reviews non-trivial work. Manus is optional for explicitly approved public-data research only, within its free-tier, access and credit gates. The coordinator retains conversation, necessary permissions, bounded preflight, compact handoffs and verification. Unavailable routes or unknown budgets or permissions stop affected work, not trigger coordinator implementation. A project overlay cannot waive author–reviewer separation.
+The default division of labor routes executable work that can be performed outside Agora, including repository, project, setup and system work, to the worker agent, on the cheapest qualified approved route; a separate qualified fresh worker dispatch reviews non-trivial work. Manus is optional for explicitly approved public-data research only, within its free-tier, access and credit gates. The coordinator retains conversation, necessary permissions, bounded preflight, compact handoffs and verification. Unavailable routes or unknown budgets or permissions stop affected work, not trigger coordinator implementation. A project overlay cannot waive author–reviewer separation.
 
 ## Exact-route resolution
 
@@ -62,7 +62,7 @@ The default division of labor routes executable work that can be performed outsi
 ## Author–reviewer separation
 
 - A context that produced an artifact **never independently reviews it**;
-  review runs in a separate, qualified fresh Goose shell dispatch (see
+  review runs in a separate, qualified fresh worker dispatch (see
   `docs/32` and the coding-loop Skill). An optional bounded-checker scan (see the role matrix) is not
   review and does not satisfy this requirement.
 - A merge-GO decision by the specialist is a gate decision, **not** a
@@ -83,7 +83,7 @@ The default division of labor routes executable work that can be performed outsi
   default, library installation, deletions (branches, files, tasks,
   memory), publication, releasing operational data, secrets/keys, rule
   changes.
-- Budgets: **one shared operator-approved budget per user task**: at most six Goose/Manus dispatch attempts including failures and reviews and at most four running contexts; independent review is capped at two rounds per task within that budget. Reserve qualified review capacity; if required review remains incomplete at the cap, report UNREVIEWED, never done. Continuation of the same verified context does **not** reset it; stricter task bounds apply. Unknown accounting or exhausted budget leaves affected work stopped and required review **pending**, never waived — report partial/unreviewed work. No Agora subagents. Goose delegate subagents are permitted by operator decision 2026-11-21 for orchestrators dispatched on the approved light routes only, within the brief caps — small max_turns (3–6), restricted extensions, working directory inside the parent working directory, no nested delegates, evidence-only output — each delegate counting against this budget; the concrete light-route models live in the instance overlay.
+- Budgets: **one shared operator-approved budget per user task**: at most six worker/Manus dispatch attempts including failures and reviews and at most four running contexts; independent review is capped at two rounds per task within that budget. Reserve qualified review capacity; if required review remains incomplete at the cap, report UNREVIEWED, never done. Continuation of the same verified context does **not** reset it; stricter task bounds apply. Unknown accounting or exhausted budget leaves affected work stopped and required review **pending**, never waived — report partial/unreviewed work. No Agora subagents. Worker child agents are permitted by operator decision 2026-11-21 for orchestrators dispatched on the approved light routes only, within the brief caps — small max_turns (3–6), restricted extensions, working directory inside the parent working directory, no nested delegates, evidence-only output — each delegate counting against this budget; the concrete light-route models live in the instance overlay.
 - Workers stay retained until the operator confirms task completion;
   retention grants no additional execution, slots, or permissions.
 
