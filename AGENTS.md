@@ -184,18 +184,18 @@ older than recent merges, re-verify its claims (file map, checks, conventions)
 before relying on them.
 
 <!-- OPENCODE-RULES v1 — managed block; do not edit by hand -->
-## Pravidla pro práci v OpenCode (v1)
+## Working rules in OpenCode (v1)
 
-1. Žádná práce bez schváleného BRIEFu (goal, scope, allowed, acceptance, stop, budget, ledger).
-2. Jeden úkol = jedna session. Pokračuj v ní, nezačínej znovu.
-3. Reviewer subagent na každou změnu, která má být commitnuta; max 2 kola, žádné třetí.
-4. Report bez verdiktu není hotový. UNREVIEWED není hotovo.
-5. Merge, push, deploy, delete, credentials a systémové změny: jen operátorovo GO, nikdy unattended.
-6. Nikdy nevypisuj ani nekopíruj secrets; hodnoty ve výstupu rediguj.
-7. Rozpočet: 3,00 USD/den na účet; při 2,40 USD přepni na levnou routu.
-8. Souběžnost: 1 hlavní session + max 1 subagent, dokud běží Agora.
-9. Po 504 nebo ztracené session nejdřív zkontroluj stav, pak opakuj; timeout není důkaz zastavení.
-10. Zapiš pokusy, routu a verdikt do ledger řádku briefu.
-11. `finish_reason=length` nebo prázdný výstup je selhání, ne hotovo.
-12. Modely: DeepSeek V4.1 Flash je základ, GLM 5.3 Flash fallback, GLM 5.4 heavy/reviewer, Kimi escalation. Reasoning `high`, nikdy `max`.
+1. No work without an approved brief (goal, scope, allowed paths, acceptance, stop conditions, budget, ledger line).
+2. One task, one session. Continue it; do not start over.
+3. Independent review for every change that is to be committed; at most two rounds.
+4. A report without a verdict is not done. UNREVIEWED is not done.
+5. Merge, push, deploy, deletion, credentials and system changes require explicit operator approval; never unattended.
+6. Never print or copy secrets; redact values in output.
+7. Budget: a daily target per account; switch to the cheap route when the target is approached.
+8. Concurrency: one main session plus at most one subagent while Agora is running.
+9. After a 504 or a lost session, check the state first, then retry; a timeout is not proof of termination.
+10. Record attempts, route and verdict in the brief's ledger line.
+11. `finish_reason=length` or empty output is a failure, not completion.
+12. Models: a cheap default, a heavier fallback, a specialist for review and escalation. Reasoning `high`, never `max`.
 <!-- /OPENCODE-RULES -->
