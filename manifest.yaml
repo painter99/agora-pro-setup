@@ -16,8 +16,8 @@
 #   skills/, the name equals the directory name (docs/2-installation.md).
 
 meta:
-  inventory_version: 9
-  last_verified: "2026-12-04"
+  inventory_version: 10
+  last_verified: "2026-12-09"
 
 components:
   # --- deployed into the Agora app ---
@@ -39,15 +39,15 @@ components:
     target: "Agora > System Prompts > Compact"
   - name: skill-set
     kind: skill-set
-    # 35 skills; one directory per Skill, Agent Skills layout
+    # 36 skills; one directory per Skill, Agent Skills layout
     source: "skills/**/SKILL.md"
-    files: 35
+    files: 36
     target: "Agora > Saved Skills (flat namespace)"
   - name: agent-skill-set
     kind: skill-set
     # Same Agent Skills layout, deployed to the coding agent
     source: "skills/**/SKILL.md"
-    files: 35
+    files: 36
     target: "worker route > ~/.agents/skills (project copies in .agents/skills)"
   - name: task-cards
     kind: task-card-set
