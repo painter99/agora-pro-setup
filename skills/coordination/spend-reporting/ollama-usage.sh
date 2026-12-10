@@ -35,13 +35,18 @@ fi
 [ -n "${KEY:-}" ] || { echo "ollama-usage: empty key" >&2; exit 2; }
 
 fetch() {
-  printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -sS --config - --max-time 20 "$1"
+  local body
+  if ! body=$(printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -sS --fail --show-error --config - --max-time 20 "$1"); then
+    echo "ollama-usage: request failed: $1 (network error or HTTP error status)" >&2
+    return 4
+  fi
+  printf '%s' "$body"
 }
 
 if [ "$RANGE" = "report" ]; then
-  BAL=$(fetch "https://ollama.com/api/balance")
-  WEEK=$(fetch "https://ollama.com/api/usage?range=7d&group_by=model")
-  DAY=$(fetch "https://ollama.com/api/usage?range=24h&group_by=model")
+  BAL=$(fetch "https://ollama.com/api/balance") || exit 4
+  WEEK=$(fetch "https://ollama.com/api/usage?range=7d&group_by=model") || exit 4
+  DAY=$(fetch "https://ollama.com/api/usage?range=24h&group_by=model") || exit 4
   unset KEY
   # "today" starts at local midnight; the API buckets by UTC hour, so the
   # boundary is converted to UTC before comparing bucket timestamps.
@@ -49,10 +54,14 @@ if [ "$RANGE" = "report" ]; then
   MID=$(date -u -d "@$MID_EPOCH" +%Y-%m-%dT%H:%M:%SZ)
   MEASURED=$(TZ="$TZNAME" date '+%Y-%m-%d %H:%M:%S %Z (%:z)')
   MEASURED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-  case "$BAL$WEEK$DAY" in
-    *'"balance_usd"'*'"usage_usd"'*) ;;
-    *) echo "ollama-usage: unexpected report response" >&2; exit 3 ;;
-  esac
+  # Each response is validated on its own: a valid 24h payload must not make a
+  # broken 7d or balance payload look acceptable.
+  jq -e '.included.balance_usd != null' >/dev/null 2>&1 <<<"$BAL" || {
+    echo "ollama-usage: invalid balance response: missing included.balance_usd" >&2; exit 3; }
+  jq -e '.totals.usage_usd != null' >/dev/null 2>&1 <<<"$WEEK" || {
+    echo "ollama-usage: invalid 7d usage response: missing totals.usage_usd" >&2; exit 3; }
+  jq -e '.buckets != null' >/dev/null 2>&1 <<<"$DAY" || {
+    echo "ollama-usage: invalid 24h usage response: missing buckets" >&2; exit 3; }
   if [ "$MODE" = "--json" ]; then
     jq -cn --argjson bal "$BAL" --argjson wk "$WEEK" --argjson dy "$DAY" \
            --arg mid "$MID" --arg at "$MEASURED" --arg atutc "$MEASURED_UTC" \
@@ -60,11 +69,11 @@ if [ "$RANGE" = "report" ]; then
       {
         balance_usd: $bal.included.balance_usd,
         allowance_usd: $bal.included.allowance_usd,
-        today_usd: ([$dy.buckets[] | select(.from >= $mid) | .usage_usd] | add // 0),
-        today_requests: ([$dy.buckets[] | select(.from >= $mid) | .request_count] | add // 0),
+        today_usd: ([$dy.buckets[]? | select(.from >= $mid) | .usage_usd] | add // 0),
+        today_requests: ([$dy.buckets[]? | select(.from >= $mid) | .request_count] | add // 0),
         week_usd: $wk.totals.usage_usd,
-        week_avg_usd: ($wk.totals.usage_usd / 7),
-        week_max_usd: ([$wk.buckets[].usage_usd] | max // 0),
+        week_avg_usd: (($wk.totals.usage_usd // 0) / 7),
+        week_max_usd: ([$wk.buckets[]? | .usage_usd // 0] | max // 0),
         measured_at: $at,
         measured_at_utc: $atutc,
         timezone: $tz,
@@ -74,18 +83,18 @@ if [ "$RANGE" = "report" ]; then
   fi
   jq -rn --argjson bal "$BAL" --argjson wk "$WEEK" --argjson dy "$DAY" \
          --arg mid "$MID" --arg at "$MEASURED" '
-    ([$dy.buckets[] | select(.from >= $mid) | .usage_usd] | add // 0) as $today
-    | ([$dy.buckets[] | select(.from >= $mid) | .request_count] | add // 0) as $req
-    | ([$wk.buckets[].usage_usd] | max // 0) as $max
+    ([$dy.buckets[]? | select(.from >= $mid) | .usage_usd] | add // 0) as $today
+    | ([$dy.buckets[]? | select(.from >= $mid) | .request_count] | add // 0) as $req
+    | ([$wk.buckets[]? | .usage_usd // 0] | max // 0) as $max
     | "balance \(($bal.included.balance_usd * 10000 | round) / 10000) USD"
       + " | today \(($today * 10000 | round) / 10000) USD (\($req) req)"
       + " | 7d \(($wk.totals.usage_usd * 10000 | round) / 10000) USD"
-      + " (avg \(($wk.totals.usage_usd / 7 * 10000 | round) / 10000)/day, max \(($max * 10000 | round) / 10000))"
+      + " (avg \((($wk.totals.usage_usd // 0) / 7 * 10000 | round) / 10000)/day, max \(($max * 10000 | round) / 10000))"
       + " | measured \($at)"'
   exit 0
 fi
 
-RESP=$(fetch "$URL")
+RESP=$(fetch "$URL") || exit 4
 unset KEY
 
 case "$RESP" in
